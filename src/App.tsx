@@ -14,6 +14,7 @@ import {
   Shield, 
   Activity,
   ChevronRight,
+  ArrowRight,
   ChevronLeft,
   X,
   ExternalLink,
@@ -26,9 +27,9 @@ import {
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { GoogleGenAI } from "@google/genai";
 
-type Language = 'en' | 'kn' | 'both';
+type Language = 'en' | 'kn';
 
-const HeroBackground = ({ onGenerated, lang }: { onGenerated?: (url: string) => void, lang: 'en' | 'kn' | 'both' }) => {
+const HeroBackground = ({ onGenerated, lang }: { onGenerated?: (url: string) => void, lang: Language }) => {
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const hasGenerated = useRef(false);
@@ -91,7 +92,7 @@ const HeroBackground = ({ onGenerated, lang }: { onGenerated?: (url: string) => 
             <div className="flex flex-col items-center gap-4">
               <Loader2 className="text-blue-500 animate-spin" size={40} />
               <p className="text-white/40 text-xs font-bold uppercase tracking-[0.3em]">
-                {lang === 'kn' ? 'ಪ್ರತಿಷ್ಠಿತ ದೃಶ್ಯಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...' : lang === 'en' ? 'Generating Prestige Visuals...' : 'Generating Prestige Visuals / ಪ್ರತಿಷ್ಠಿತ ದೃಶ್ಯಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...'}
+                {lang === 'kn' ? 'ಪ್ರತಿಷ್ಠಿತ ದೃಶ್ಯಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...' : 'Generating Prestige Visuals...'}
               </p>
             </div>
           </motion.div>
@@ -118,44 +119,44 @@ const HeroBackground = ({ onGenerated, lang }: { onGenerated?: (url: string) => 
   );
 };
 
-export default function App() {
-  const [lang, setLang] = useState<Language>('both');
+function App() {
+  const [lang, setLang] = useState<Language>('kn');
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const heroY = useTransform(scrollY, [0, 500], [0, 200]);
   const heroOpacity = useTransform(scrollY, [0, 300], [1, 0]);
   const heroScale = useTransform(scrollY, [0, 500], [1, 1.1]);
 
   const galleryItems = [
     {
+      url: "https://vijayasakshi.com/wp-content/uploads/2023/06/MS-Diwakar-IAS.jpg",
+      en: "Official portrait of M.S. Divakara, IAS, as Director of KSNDMC.",
+      kn: "KSNDMC ನಿರ್ದೇಶಕರಾಗಿ ಎಂ.ಎಸ್. ದಿವಾಕರ್, ಐಎಎಸ್ ಅವರ ಅಧಿಕೃತ ಭಾವಚಿತ್ರ."
+    },
+    {
       url: "https://vijayasakshi.com/wp-content/uploads/2023/06/DC-Hospet-Visit.jpg",
       en: "M.S. Divakara, IAS, during an official inspection at Hospet Taluk Office.",
       kn: "ಹೊಸಪೇಟೆ ತಾಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಅಧಿಕೃತ ಪರಿಶೀಲನೆಯ ಸಂದರ್ಭದಲ್ಲಿ ಎಂ.ಎಸ್. ದಿವಾಕರ್, ಐಎಎಸ್."
     },
     {
-      url: "https://karnatakastate.com/wp-content/uploads/2023/02/MS-Divakara-IAS.jpg",
-      en: "Official portrait of M.S. Divakara, IAS, Director of KSNDMC.",
-      kn: "KSNDMC ನಿರ್ದೇಶಕರಾದ ಎಂ.ಎಸ್. ದಿವಾಕರ್, ಐಎಎಸ್ ಅವರ ಅಧಿಕೃತ ಭಾವಚಿತ್ರ."
+      url: "https://pbs.twimg.com/profile_images/1672152345564884992/p_p_p_p_400x400.jpg",
+      en: "M.S. Divakara, IAS, at a public administrative event.",
+      kn: "ಸಾರ್ವಜನಿಕ ಆಡಳಿತ ಕಾರ್ಯಕ್ರಮವೊಂದರಲ್ಲಿ ಎಂ.ಎಸ್. ದಿವಾಕರ್, ಐಎಎಸ್."
     },
     {
-      url: "https://www.ksndmc.org/img/Director.jpg",
-      en: "Directing operations at the Karnataka State Natural Disaster Monitoring Centre.",
-      kn: "ಕರ್ನಾಟಕ ರಾಜ್ಯ ನೈಸರ್ಗಿಕ ವಿಕೋಪ ಉಸ್ತುವಾರಿ ಕೇಂದ್ರದಲ್ಲಿ ಕಾರ್ಯಾಚರಣೆಗಳ ನಿರ್ದೇಶನ."
+      url: "https://picsum.photos/seed/ias-meeting/800/600",
+      en: "Leading a high-level meeting on disaster management strategies.",
+      kn: "ವಿಪತ್ತು ನಿರ್ವಹಣಾ ಕಾರ್ಯತಂತ್ರಗಳ ಕುರಿತು ಉನ್ನತ ಮಟ್ಟದ ಸಭೆಯ ನೇತೃತ್ವ."
     },
     {
-      url: "https://picsum.photos/seed/ias-conference-2024/800/600",
-      en: "Addressing a state-level seminar on climate resilience and disaster preparedness.",
-      kn: "ಹವಾಮಾನ ಸ್ಥಿತಿಸ್ಥಾಪಕತ್ವ ಮತ್ತು ವಿಪತ್ತು ಸಿದ್ಧತೆ ಕುರಿತ ರಾಜ್ಯ ಮಟ್ಟದ ವಿಚಾರಗೋಷ್ಠಿಯನ್ನುದ್ದೇಶಿಸಿ ಭಾಷಣ."
+      url: "https://picsum.photos/seed/ias-field/800/600",
+      en: "Field visit to monitor rural infrastructure projects.",
+      kn: "ಗ್ರಾಮೀಣ ಮೂಲಸೌಕರ್ಯ ಯೋಜನೆಗಳ ಉಸ್ತುವಾರಿಗಾಗಿ ಕ್ಷೇತ್ರ ಭೇಟಿ."
     },
     {
-      url: "https://picsum.photos/seed/ias-field-visit/800/600",
-      en: "Engaging with local communities during a rural development field visit.",
-      kn: "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಕ್ಷೇತ್ರ ಭೇಟಿಯ ಸಂದರ್ಭದಲ್ಲಿ ಸ್ಥಳೀಯ ಸಮುದಾಯಗಳೊಂದಿಗೆ ಸಂವಾದ."
-    },
-    {
-      url: "https://picsum.photos/seed/ias-award-ceremony/800/600",
-      en: "Receiving recognition for excellence in public administration and district development.",
-      kn: "ಸಾರ್ವಜನಿಕ ಆಡಳಿತ ಮತ್ತು ಜಿಲ್ಲಾ ಅಭಿವೃದ್ಧಿಯಲ್ಲಿನ ಶ್ರೇಷ್ಠತೆಗಾಗಿ ಗೌರವ ಸ್ವೀಕಾರ."
+      url: "https://picsum.photos/seed/ias-award/800/600",
+      en: "Receiving recognition for administrative excellence.",
+      kn: "ಆಡಳಿತಾತ್ಮಕ ಶ್ರೇಷ್ಠತೆಗಾಗಿ ಗೌರವ ಸ್ವೀಕಾರ."
     }
   ];
 
@@ -198,6 +199,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#fdfdfb] text-[#1a1a1a] font-sans selection:bg-blue-100 selection:text-blue-900">
+      {/* Scroll Progress Bar */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-1.5 bg-blue-600 z-[1000] origin-left shadow-[0_0_10px_rgba(37,99,235,0.5)]"
+        style={{ scaleX: scrollYProgress }}
+      />
       <div className="grain" />
       
       {/* Floating Decorative Elements */}
@@ -224,8 +230,7 @@ export default function App() {
       <div className="fixed top-6 right-6 z-50 flex glass p-1 rounded-2xl shadow-xl">
         {[
           { id: 'en', label: 'English' },
-          { id: 'kn', label: 'ಕನ್ನಡ' },
-          { id: 'both', label: 'Both' }
+          { id: 'kn', label: 'ಕನ್ನಡ' }
         ].map((option) => (
           <button
             key={option.id}
@@ -242,104 +247,125 @@ export default function App() {
       </div>
 
       {/* Hero Section */}
-      <header className="relative h-[90vh] min-h-[700px] overflow-hidden flex items-center justify-center text-white">
+      <header className="relative h-screen min-h-[800px] overflow-hidden flex items-center justify-center text-white">
         <motion.div style={{ y: heroY, scale: heroScale }} className="absolute inset-0">
           <HeroBackground lang={lang} />
         </motion.div>
-        <div className="absolute inset-0 bg-black/30 z-[5]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#fdfdfb] z-[5]" />
         
         <motion.div 
           style={{ opacity: heroOpacity }}
-          className="relative z-10 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 max-w-7xl mx-auto px-6 w-full"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.5 }}
         >
-          <div className="text-left">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 text-[10px] font-bold tracking-[0.3em] uppercase border border-white/20 rounded-full bg-white/5 backdrop-blur-md"
-          >
-            <Shield size={12} className="text-blue-400" />
-            {lang === 'kn' ? 'ಭಾರತೀಯ ಆಡಳಿತ ಸೇವೆ' : lang === 'en' ? 'Indian Administrative Service' : 'Indian Administrative Service / ಭಾರತೀಯ ಆಡಳಿತ ಸೇವೆ'}
-          </motion.div>
-          
-          <AnimatePresence mode="wait">
-            {(lang === 'kn' || lang === 'both') && (
-              <motion.h1 
-                key="kn-title"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div className="lg:col-span-7 text-left">
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                className="text-6xl md:text-8xl font-serif italic mb-4 tracking-tighter leading-tight"
+                transition={{ delay: 0.5, duration: 0.8 }}
+                className="inline-flex items-center gap-3 px-5 py-2 mb-10 text-[10px] font-bold tracking-[0.4em] uppercase border border-white/20 rounded-full bg-white/5 backdrop-blur-md"
               >
-                ಎಂ.ಎಸ್. ದಿವಾಕರ್, <span className="not-italic font-sans font-light text-4xl md:text-6xl opacity-60">IAS</span>
-              </motion.h1>
-            )}
-            {(lang === 'en' || lang === 'both') && (
-              <motion.h2 
-                key="en-title"
+                <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+                {lang === 'kn' ? 'ಭಾರತೀಯ ಆಡಳಿತ ಸೇವೆ' : 'Indian Administrative Service'}
+              </motion.div>
+              
+              <div className="space-y-6 mb-12">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={lang}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 20 }}
+                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {lang === 'kn' ? (
+                      <h1 className="text-7xl md:text-9xl font-display italic tracking-tighter leading-[0.9]">
+                        ಎಂ.ಎಸ್. <br />
+                        <span className="text-blue-500">ದಿವಾಕರ್</span>
+                      </h1>
+                    ) : (
+                      <h1 className="text-7xl md:text-9xl font-display italic tracking-tighter leading-[0.9]">
+                        M.S. <br />
+                        <span className="text-blue-500">DIVAKARA</span>
+                      </h1>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+                
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 1, duration: 1 }}
+                  className="flex items-center gap-6"
+                >
+                  <div className="h-[1px] w-24 bg-white/30" />
+                  <span className="text-2xl md:text-3xl font-light tracking-widest opacity-60">IAS</span>
+                </motion.div>
+              </div>
+
+              <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                className="text-3xl md:text-4xl font-sans font-light mb-8 tracking-[0.1em] opacity-80"
+                transition={{ delay: 1.2, duration: 0.8 }}
+                className="text-lg md:text-xl text-white/60 font-light max-w-xl leading-relaxed border-l-2 border-blue-500/30 pl-8"
               >
-                M.S. DIVAKARA, <span className="italic font-serif">IAS</span>
-              </motion.h2>
-            )}
-          </AnimatePresence>
+                {lang === 'kn' ? (
+                  <p className="font-serif italic">ನಿರ್ದೇಶಕರು, KSNDMC ಮತ್ತು ಮಾಜಿ ಜಿಲ್ಲಾಧಿಕಾರಿಗಳು, ವಿಜಯನಗರ ಜಿಲ್ಲೆ. ಸಾರ್ವಜನಿಕ ಸೇವೆಯಲ್ಲಿ ದಕ್ಷತೆ ಮತ್ತು ಪ್ರಾಮಾಣಿಕತೆಯ ಪ್ರತೀಕ.</p>
+                ) : (
+                  <p className="tracking-wide">
+                    Director, KSNDMC and Former Deputy Commissioner, Vijayanagara. A symbol of efficiency and integrity in public service.
+                  </p>
+                )}
+              </motion.div>
+            </div>
 
-          <div className="text-lg md:text-2xl text-white/70 font-light max-w-3xl mx-auto leading-relaxed">
-            {lang === 'kn' || lang === 'both' ? (
-              <p className="font-serif italic">ನಿರ್ದೇಶಕರು, KSNDMC | ಮಾಜಿ ಜಿಲ್ಲಾಧಿಕಾರಿಗಳು, ವಿಜಯನಗರ ಜಿಲ್ಲೆ</p>
-            ) : null}
-            {lang === 'en' || lang === 'both' ? (
-              <p className={`text-sm md:text-lg tracking-wide ${lang === 'both' ? 'opacity-50 mt-4' : 'opacity-80'}`}>
-                Director, KSNDMC | Former Deputy Commissioner, Vijayanagara District
-              </p>
-            ) : null}
-          </div>
-        </div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, x: 50 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 1.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative hidden lg:block"
-          >
-            <div className="relative aspect-[4/5] w-full max-w-md mx-auto overflow-hidden rounded-[3rem] shadow-2xl border border-white/10 group">
-              <img 
-                src="https://pbs.twimg.com/profile_images/1672152345564884992/p_p_p_p_400x400.jpg" 
-                alt="M.S. Divakara" 
-                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
-              <div className="absolute bottom-8 left-8 right-8">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-[1px] bg-blue-400" />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/80">Official Portrait</span>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, rotate: 5 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              transition={{ duration: 1.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 relative hidden lg:block"
+            >
+              <div className="relative aspect-[3/4] w-full max-w-md mx-auto overflow-hidden rounded-[4rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] border border-white/10 group">
+                <img 
+                  src="https://vijayasakshi.com/wp-content/uploads/2023/06/MS-Diwakar-IAS.jpg" 
+                  alt="M.S. Divakara" 
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    if (target.src !== "https://pbs.twimg.com/profile_images/1672152345564884992/p_p_p_p_400x400.jpg") {
+                      target.src = "https://pbs.twimg.com/profile_images/1672152345564884992/p_p_p_p_400x400.jpg";
+                    }
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
+                <div className="absolute bottom-12 left-12 right-12">
+                  <div className="space-y-2">
+                    <div className="w-12 h-[1px] bg-blue-500" />
+                    <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-white/90">Official Portrait</p>
+                  </div>
                 </div>
               </div>
-            </div>
-            
-            {/* Decorative elements */}
-            <div className="absolute -top-6 -right-6 w-32 h-32 border-t-2 border-r-2 border-blue-500/30 rounded-tr-[3rem]" />
-            <div className="absolute -bottom-6 -left-6 w-32 h-32 border-b-2 border-l-2 border-blue-500/30 rounded-bl-[3rem]" />
-          </motion.div>
+              
+              {/* Floating accents */}
+              <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
+              <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-600/10 rounded-full blur-3xl animate-pulse" />
+            </motion.div>
+          </div>
 
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.5 }}
-            className="absolute bottom-[-10vh] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+            transition={{ delay: 2 }}
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4"
           >
-            <span className="text-[10px] uppercase tracking-[0.5em] text-white/30">
-              {lang === 'kn' ? 'ಸ್ಕ್ರಾಲ್ ಮಾಡಿ' : lang === 'en' ? 'Scroll' : 'Scroll / ಸ್ಕ್ರಾಲ್'}
+            <div className="w-[1px] h-20 bg-gradient-to-b from-white/40 via-white/10 to-transparent" />
+            <span className="text-[10px] uppercase tracking-[0.6em] text-white/20 font-bold">
+              Explore
             </span>
-            <div className="w-[1px] h-12 bg-gradient-to-b from-white/40 to-transparent" />
           </motion.div>
         </motion.div>
       </header>
@@ -347,306 +373,302 @@ export default function App() {
       <main className="max-w-7xl mx-auto px-6 py-32 grid grid-cols-1 lg:grid-cols-12 gap-24">
         {/* Sidebar */}
         <aside className="lg:col-span-4">
-          <div className="sticky top-32 space-y-16">
+          <div className="sticky top-32 space-y-12">
             <motion.div 
-              className="glass p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden"
+              className="prestige-card relative overflow-hidden"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
+              <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/5 rounded-full blur-3xl" />
               
-              <div className="flex items-center gap-5 mb-10">
-                <div className="w-14 h-14 rounded-2xl bg-[#151619] flex items-center justify-center text-white shadow-xl">
-                  <User size={28} />
+              <div className="flex items-center gap-6 mb-12">
+                <div className="w-16 h-16 rounded-[1.5rem] bg-[#151619] flex items-center justify-center text-white shadow-2xl rotate-3">
+                  <User size={32} />
                 </div>
                 <div>
-                  <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 mb-1">
-                    {lang === 'kn' ? 'ಪ್ರೊಫೈಲ್' : lang === 'en' ? 'Profile' : 'Profile / ಪ್ರೊಫೈಲ್'}
+                  <h3 className="text-[10px] font-bold uppercase tracking-[0.4em] text-blue-500 mb-1">
+                    {lang === 'kn' ? 'ಪ್ರೊಫೈಲ್' : 'Profile'}
                   </h3>
-                  <p className="font-serif italic text-xl">
-                    {lang === 'kn' || lang === 'both' ? 'ವೈಯಕ್ತಿಕ ವಿವರಗಳು' : 'Personal Details'}
+                  <p className="font-display italic text-2xl">
+                    {lang === 'kn' ? 'ವೈಯಕ್ತಿಕ ವಿವರಗಳು' : 'Identity'}
                   </p>
                 </div>
               </div>
               
-              <ul className="space-y-8">
+              <ul className="space-y-10">
                 {[
                   { icon: Calendar, labelEn: "Born", labelKn: "ಜನನ", valueEn: "30 April 1978", valueKn: "30 ಏಪ್ರಿಲ್ 1978" },
-                  { icon: Award, labelEn: "IAS Batch", labelKn: "ಬ್ಯಾಚ್", valueEn: "2013 (Karnataka Cadre)", valueKn: "2013 (ಕರ್ನಾಟಕ ಕೆಡರ್)" },
-                  { icon: MapPin, labelEn: "Current Posting", labelKn: "ಪ್ರಸ್ತುತ ಹುದ್ದೆ", valueEn: "Bengaluru, Karnataka", valueKn: "ಬೆಂಗಳೂರು, ಕರ್ನಾಟಕ" }
+                  { icon: Award, labelEn: "IAS Batch", labelKn: "ಬ್ಯಾಚ್", valueEn: "2013 (Karnataka)", valueKn: "2013 (ಕರ್ನಾಟಕ)" },
+                  { icon: MapPin, labelEn: "Location", labelKn: "ಸ್ಥಳ", valueEn: "Bengaluru, India", valueKn: "ಬೆಂಗಳೂರು, ಭಾರತ" }
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-5 group">
-                    <div className="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-blue-50 group-hover:text-blue-600 transition-all">
-                      <item.icon size={20} />
+                  <li key={i} className="flex items-start gap-6 group">
+                    <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-blue-500 group-hover:text-white transition-all duration-500 shadow-sm">
+                      <item.icon size={22} />
                     </div>
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-gray-300 mb-1">
-                        {lang === 'kn' ? item.labelKn : lang === 'en' ? item.labelEn : `${item.labelEn} / ${item.labelKn}`}
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-300">
+                        {lang === 'kn' ? item.labelKn : item.labelEn}
                       </p>
-                      <p className="text-gray-700 font-medium">
-                        {lang === 'kn' || lang === 'both' ? item.valueKn : ''}
-                        {lang === 'both' && <span className="block text-sm opacity-50 mt-1">{item.valueEn}</span>}
-                        {lang === 'en' && item.valueEn}
+                      <p className="text-gray-800 font-medium text-lg tracking-tight">
+                        {lang === 'kn' ? item.valueKn : item.valueEn}
                       </p>
                     </div>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-16 pt-10 border-t border-gray-100/50">
-                <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-gray-300 mb-6">
-                  {lang === 'kn' ? 'ಸಹಿ' : lang === 'en' ? 'Signature' : 'Signature / ಸಹಿ'}
+              <div className="mt-16 pt-12 border-t border-gray-100">
+                <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-gray-300 mb-8">
+                  {lang === 'kn' ? 'ಅಧಿಕೃತ ಮುದ್ರೆ' : 'Official Seal'}
                 </p>
-                <div className="font-serif italic text-3xl text-gray-400 opacity-40 select-none">
-                  M.S. Divakara
+                <div className="flex items-center gap-4 opacity-20 grayscale">
+                  <Shield size={40} />
+                  <div className="h-10 w-[1px] bg-gray-300" />
+                  <div className="font-display italic text-xl leading-tight">
+                    Government <br /> of Karnataka
+                  </div>
                 </div>
               </div>
             </motion.div>
 
-          <motion.div 
-            className="space-y-8"
-            variants={stagger}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-          >
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.4em] text-gray-300 px-4">
-              {lang === 'kn' ? 'ಸಾಮರ್ಥ್ಯಗಳು' : lang === 'en' ? 'Core Competencies' : 'Core Competencies / ಸಾಮರ್ಥ್ಯಗಳು'}
-            </h3>
-            <div className="grid grid-cols-1 gap-4">
-              {[
-                { en: "Crisis Management", kn: "ಬಿಕ್ಕಟ್ಟು ನಿರ್ವಹಣೆ" },
-                { en: "Disaster Mitigation", kn: "ವಿಪತ್ತು ತಗ್ಗಿಸುವಿಕೆ" },
-                { en: "Policy Implementation", kn: "ನೀತಿ ಅನುಷ್ಠಾನ" },
-                { en: "Rural Development", kn: "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ" },
-                { en: "Public Administration", kn: "ಸಾರ್ವಜನಿಕ ಆಡಳಿತ" }
-              ].map((skill, i) => (
-                <motion.div 
-                  key={i}
-                  variants={fadeIn}
-                  className="flex items-center justify-between p-6 glass rounded-[1.5rem] group hover:bg-[#151619] hover:text-white transition-all duration-500 cursor-default"
-                >
-                  <div className="flex flex-col gap-1">
-                    {lang === 'en' || lang === 'both' ? (
-                      <span className="text-sm font-bold tracking-wide">{skill.en}</span>
-                    ) : null}
-                    {lang === 'kn' || lang === 'both' ? (
-                      <span className={`text-xs ${lang === 'both' ? 'opacity-40 italic' : 'font-medium'}`}>{skill.kn}</span>
-                    ) : null}
-                  </div>
-                  <Sparkles size={14} className="opacity-0 group-hover:opacity-100 text-blue-400 transition-all" />
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </aside>
+            <motion.div 
+              className="space-y-6"
+              variants={stagger}
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true }}
+            >
+              <h3 className="text-[10px] font-bold uppercase tracking-[0.5em] text-gray-300 px-6">
+                {lang === 'kn' ? 'ಸಾಮರ್ಥ್ಯಗಳು' : 'Expertise'}
+              </h3>
+              <div className="grid grid-cols-1 gap-4">
+                {[
+                  { en: "Crisis Management", kn: "ಬಿಕ್ಕಟ್ಟು ನಿರ್ವಹಣೆ" },
+                  { en: "Disaster Mitigation", kn: "ವಿಪತ್ತು ತಗ್ಗಿಸುವಿಕೆ" },
+                  { en: "Policy Implementation", kn: "ನೀತಿ ಅನುಷ್ಠಾನ" },
+                  { en: "Public Administration", kn: "ಸಾರ್ವಜನಿಕ ಆಡಳಿತ" }
+                ].map((skill, i) => (
+                  <motion.div 
+                    key={i}
+                    variants={fadeIn}
+                    className="flex items-center justify-between p-7 glass rounded-[2rem] group hover:bg-[#151619] hover:text-white transition-all duration-700 cursor-default"
+                  >
+                    <span className="text-sm font-bold tracking-widest uppercase opacity-70 group-hover:opacity-100">
+                      {lang === 'en' ? skill.en : skill.kn}
+                    </span>
+                    <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500 transition-all">
+                      <Sparkles size={14} className="text-blue-500 group-hover:text-white" />
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </aside>
 
         {/* Content */}
-        <div className="lg:col-span-8 space-y-32">
+        <div className="lg:col-span-8 space-y-40">
           {/* Overview */}
           <motion.section 
             className="relative"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1 }}
           >
-            <div className="absolute -left-12 top-0 w-[2px] h-full bg-gradient-to-b from-blue-600 to-transparent opacity-20 hidden lg:block" />
+            <div className="absolute -left-16 top-0 w-[1px] h-full bg-gradient-to-b from-blue-600 via-gray-200 to-transparent hidden lg:block" />
             
-            <h2 className="text-4xl font-serif italic mb-12 flex items-center gap-6">
-              <span className="w-16 h-[1px] bg-blue-600"></span>
-              {lang === 'kn' ? 'ಪ್ರೊಫೈಲ್ ಅವಲೋಕನ' : lang === 'en' ? 'Overview' : 'ಪ್ರೊಫೈಲ್ ಅವಲೋಕನ / Overview'}
-            </h2>
-            
-            <div className="space-y-8">
-              {lang === 'kn' || lang === 'both' ? (
-                <p className="text-3xl leading-relaxed text-gray-800 font-serif italic">
-                  ಎಂ.ಎಸ್. ದಿವಾಕರ್ ಅವರು ಕರ್ನಾಟಕ ಕೆಡರ್‌ನ 2013 ರ ಬ್ಯಾಚ್‌ನ ಪ್ರತಿಷ್ಠಿತ ಭಾರತೀಯ ಆಡಳಿತ ಸೇವೆ (IAS) ಅಧಿಕಾರಿಯಾಗಿದ್ದಾರೆ. ಅವರ ಪ್ರಾಮಾಣಿಕತೆ, ದಕ್ಷತೆ ಮತ್ತು ಜನಪರ ಧೋರಣೆಗೆ ವ್ಯಾಪಕವಾಗಿ ಗೌರವಿಸಲ್ಪಟ್ಟ ಅವರು ಪ್ರಸ್ತುತ ಕರ್ನಾಟಕ ರಾಜ್ಯ ನೈಸರ್ಗಿಕ ವಿಕೋಪ ಉಸ್ತುವಾರಿ ಕೇಂದ್ರದ (KSNDMC) ನಿರ್ದೇಶಕರಾಗಿ ಸೇವೆ ಸಲ್ಲಿಸುತ್ತಿದ್ದಾರೆ.
-                </p>
-              ) : null}
-              {lang === 'en' || lang === 'both' ? (
-                <p className={`text-2xl leading-relaxed text-gray-500 font-light ${lang === 'both' ? 'border-l-2 border-gray-100 pl-8 italic' : ''}`}>
-                  M.S. Divakara is a distinguished Indian Administrative Service (IAS) officer of the 2013 batch from the Karnataka cadre. Widely respected for his integrity, efficiency, and people-centric approach, he currently serves as the Director of the Karnataka State Natural Disaster Monitoring Centre (KSNDMC).
-                </p>
-              ) : null}
+            <div className="space-y-12">
+              <div className="flex items-center gap-8">
+                <span className="text-[10px] font-bold uppercase tracking-[0.6em] text-blue-500">01</span>
+                <h2 className="text-5xl font-display italic tracking-tight">
+                  {lang === 'kn' ? 'ಜೀವನ ಚಿತ್ರಣ' : 'The Journey'}
+                </h2>
+              </div>
+              
+              <div className="space-y-10">
+                {lang === 'kn' ? (
+                  <p className="text-4xl leading-[1.3] text-gray-800 font-serif italic">
+                    ಎಂ.ಎಸ್. ದಿವಾಕರ್ ಅವರು ಕರ್ನಾಟಕ ಕೆಡರ್‌ನ 2013 ರ ಬ್ಯಾಚ್‌ನ ಪ್ರತಿಷ್ಠಿತ ಭಾರತೀಯ ಆಡಳಿತ ಸೇವೆ (IAS) ಅಧಿಕಾರಿಯಾಗಿದ್ದಾರೆ. ಅವರ ಪ್ರಾಮಾಣಿಕತೆ, ದಕ್ಷತೆ ಮತ್ತು ಜನಪರ ಧೋರಣೆಗೆ ವ್ಯಾಪಕವಾಗಿ ಗೌರವಿಸಲ್ಪಟ್ಟ ಅವರು ಪ್ರಸ್ತುತ ಕರ್ನಾಟಕ ರಾಜ್ಯ ನೈಸರ್ಗಿಕ ವಿಕೋಪ ಉಸ್ತುವಾರಿ ಕೇಂದ್ರದ (KSNDMC) ನಿರ್ದೇಶಕರಾಗಿ ಸೇವೆ ಸಲ್ಲಿಸುತ್ತಿದ್ದಾರೆ.
+                  </p>
+                ) : (
+                  <p className="text-3xl leading-[1.4] text-gray-500 font-light tracking-tight">
+                    M.S. Divakara is a distinguished Indian Administrative Service (IAS) officer of the 2013 batch from the Karnataka cadre. Widely respected for his integrity, efficiency, and people-centric approach, he currently serves as the Director of the Karnataka State Natural Disaster Monitoring Centre (KSNDMC).
+                  </p>
+                )}
+              </div>
             </div>
           </motion.section>
 
           {/* Quote Section */}
           <motion.section 
-            className="py-24 border-y border-gray-100"
+            className="relative py-32"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            <div className="max-w-3xl mx-auto text-center space-y-8">
-              <span className="text-6xl font-serif text-blue-600/20 block">"</span>
-              <div className="space-y-6">
-                {lang === 'kn' || lang === 'both' ? (
-                  <p className="text-4xl md:text-5xl font-serif italic text-gray-900 leading-tight">
+            <div className="absolute inset-0 bg-blue-500/5 rounded-[4rem] -rotate-1" />
+            <div className="relative max-w-3xl mx-auto text-center space-y-12 px-10">
+              <div className="text-7xl font-display text-blue-600/20 leading-none">"</div>
+              <div className="space-y-8">
+                {lang === 'kn' ? (
+                  <p className="text-5xl md:text-6xl font-display italic text-gray-900 leading-[1.1] tracking-tighter">
                     ಸಾರ್ವಜನಿಕ ಸೇವೆಯು ಕೇವಲ ಒಂದು ವೃತ್ತಿಯಲ್ಲ, ಅದು ಸಮಾಜದ ಸಕಾರಾತ್ಮಕ ಬದಲಾವಣೆಗೆ ಒಂದು ಅವಕಾಶ.
                   </p>
-                ) : null}
-                {lang === 'en' || lang === 'both' ? (
-                  <p className={`text-2xl md:text-3xl font-serif italic text-gray-500 leading-tight ${lang === 'both' ? 'opacity-50' : ''}`}>
+                ) : (
+                  <p className="text-3xl md:text-4xl font-display italic text-gray-600 leading-[1.2] tracking-tight">
                     Public service is not just a profession, it is an opportunity for positive change in society.
                   </p>
-                ) : null}
+                )}
               </div>
-              <div className="flex items-center justify-center gap-4">
-                <div className="h-[1px] w-12 bg-gray-200"></div>
-                <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-gray-400">M.S. Divakara, IAS</span>
-                <div className="h-[1px] w-12 bg-gray-200"></div>
+              <div className="flex items-center justify-center gap-6">
+                <div className="h-[1px] w-16 bg-blue-500/30"></div>
+                <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-blue-500">M.S. Divakara</span>
+                <div className="h-[1px] w-16 bg-blue-500/30"></div>
               </div>
             </div>
           </motion.section>
 
           {/* Bento Grid Achievements */}
-          <section className="space-y-12">
-            <h2 className="text-4xl font-serif italic mb-12 flex items-center gap-6">
-              <span className="w-16 h-[1px] bg-blue-600"></span>
-              {lang === 'kn' ? 'ಪ್ರಮುಖ ಸಾಧನೆಗಳು' : lang === 'en' ? 'Key Milestones' : 'ಪ್ರಮುಖ ಸಾಧನೆಗಳು / Key Milestones'}
-            </h2>
+          <section className="space-y-16">
+            <div className="flex items-center gap-8">
+              <span className="text-[10px] font-bold uppercase tracking-[0.6em] text-blue-500">02</span>
+              <h2 className="text-5xl font-display italic tracking-tight">
+                {lang === 'kn' ? 'ಪ್ರಮುಖ ಮೈಲಿಗಲ್ಲುಗಳು' : 'Milestones'}
+              </h2>
+            </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="md:col-span-2 glass p-10 rounded-[3rem] flex flex-col justify-between group hover:bg-[#151619] hover:text-white transition-all duration-700">
-                <div className="space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center text-blue-600 group-hover:text-white transition-all">
-                    <Activity size={24} />
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+              <motion.div 
+                whileHover={{ y: -10 }}
+                className="md:col-span-8 prestige-card bg-[#151619] text-white flex flex-col justify-between group overflow-hidden relative"
+              >
+                <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-[100px] translate-x-1/2 -translate-y-1/2" />
+                <div className="space-y-6 relative z-10">
+                  <div className="w-16 h-16 rounded-3xl bg-blue-600 flex items-center justify-center text-white shadow-2xl">
+                    <Activity size={32} />
                   </div>
-                  <h3 className="text-3xl font-serif italic">
-                    {lang === 'kn' || lang === 'both' ? 'ವಿಪತ್ತು ನಿರ್ವಹಣೆ ನಾವೀನ್ಯತೆ' : ''}
-                    {lang === 'both' && ' / '}
-                    {lang === 'en' || lang === 'both' ? 'Disaster Management Innovation' : ''}
+                  <h3 className="text-4xl font-display italic leading-tight">
+                    {lang === 'kn' ? 'ವಿಪತ್ತು ನಿರ್ವಹಣೆ ನಾವೀನ್ಯತೆ' : 'Disaster Management'}
                   </h3>
-                  <p className="text-gray-500 group-hover:text-white/60 font-light text-lg">
-                    {lang === 'kn' || lang === 'both' ? 'KSNDMC ಯಲ್ಲಿ ಸುಧಾರಿತ ಮುನ್ನೆಚ್ಚರಿಕೆ ವ್ಯವಸ್ಥೆಗಳ ಅನುಷ್ಠಾನ.' : ''}
-                    {lang === 'both' && ' '}
-                    {lang === 'en' || lang === 'both' ? 'Implementation of advanced early warning systems at KSNDMC.' : ''}
+                  <p className="text-white/50 font-light text-xl leading-relaxed max-w-xl">
+                    {lang === 'kn' ? 'KSNDMC ಯಲ್ಲಿ ಸುಧಾರಿತ ಮುನ್ನೆಚ್ಚರಿಕೆ ವ್ಯವಸ್ಥೆಗಳ ಅನುಷ್ಠಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಆಧಾರಿತ ಉಸ್ತುವಾರಿ.' : 'Implementation of advanced early warning systems and technology-driven monitoring at KSNDMC.'}
                   </p>
                 </div>
-                <div className="mt-12 flex items-center gap-4">
-                  <span className="text-5xl font-serif italic text-blue-600/20 group-hover:text-blue-400/20">01</span>
+                <div className="mt-16 flex items-center justify-between relative z-10">
+                  <span className="text-7xl font-display italic text-white/5">01</span>
+                  <div className="flex gap-2">
+                    {[1, 2, 3].map(i => <div key={i} className="w-2 h-2 rounded-full bg-blue-500/30" />)}
+                  </div>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="glass p-10 rounded-[3rem] flex flex-col justify-between group hover:bg-blue-600 hover:text-white transition-all duration-700">
-                <div className="space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gray-50 group-hover:bg-white/20 flex items-center justify-center text-gray-400 group-hover:text-white transition-all">
-                    <Shield size={24} />
+              <motion.div 
+                whileHover={{ y: -10 }}
+                className="md:col-span-4 prestige-card flex flex-col justify-between group border-blue-500/10"
+              >
+                <div className="space-y-6">
+                  <div className="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600">
+                    <Shield size={28} />
                   </div>
-                  <h3 className="text-2xl font-serif italic">
-                    {lang === 'kn' || lang === 'both' ? 'ಜಿಲ್ಲಾ ಆಡಳಿತ' : ''}
-                    {lang === 'both' && ' / '}
-                    {lang === 'en' || lang === 'both' ? 'District Governance' : ''}
+                  <h3 className="text-2xl font-display italic">
+                    {lang === 'kn' ? 'ಜಿಲ್ಲಾ ಆಡಳಿತ' : 'Governance'}
                   </h3>
-                  <p className="text-gray-500 group-hover:text-white/80 font-light">
-                    {lang === 'kn' || lang === 'both' ? 'ವಿಜಯನಗರ ಜಿಲ್ಲೆಯಲ್ಲಿ ಪಾರದರ್ಶಕ ಆಡಳಿತ.' : ''}
-                    {lang === 'both' && ' '}
-                    {lang === 'en' || lang === 'both' ? 'Transparent administration in Vijayanagara district.' : ''}
+                  <p className="text-gray-500 font-light leading-relaxed">
+                    {lang === 'kn' ? 'ವಿಜಯನಗರ ಜಿಲ್ಲೆಯಲ್ಲಿ ಪಾರದರ್ಶಕ ಆಡಳಿತ.' : 'Transparent administration in Vijayanagara.'}
                   </p>
                 </div>
-                <span className="text-5xl font-serif italic text-gray-100 group-hover:text-white/20">02</span>
-              </div>
+                <span className="text-6xl font-display italic text-gray-100">02</span>
+              </motion.div>
 
-              <div className="glass p-10 rounded-[3rem] flex flex-col justify-between group hover:bg-[#151619] hover:text-white transition-all duration-700">
-                <div className="space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gray-50 group-hover:bg-white/20 flex items-center justify-center text-gray-400 group-hover:text-white transition-all">
-                    <GraduationCap size={24} />
+              <motion.div 
+                whileHover={{ y: -10 }}
+                className="md:col-span-4 prestige-card flex flex-col justify-between group"
+              >
+                <div className="space-y-6">
+                  <div className="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400">
+                    <GraduationCap size={28} />
                   </div>
-                  <h3 className="text-2xl font-serif italic">
-                    {lang === 'kn' || lang === 'both' ? 'ಶೈಕ್ಷಣಿಕ ಶ್ರೇಷ್ಠತೆ' : ''}
-                    {lang === 'both' && ' / '}
-                    {lang === 'en' || lang === 'both' ? 'Academic Excellence' : ''}
+                  <h3 className="text-2xl font-display italic">
+                    {lang === 'kn' ? 'ಶೈಕ್ಷಣಿಕ ಶ್ರೇಷ್ಠತೆ' : 'Excellence'}
                   </h3>
-                  <p className="text-gray-500 group-hover:text-white/80 font-light">
-                    {lang === 'kn' || lang === 'both' ? 'IAS ಪರೀಕ್ಷೆಯಲ್ಲಿ ಅತ್ಯುತ್ತಮ ಸಾಧನೆ.' : ''}
-                    {lang === 'both' && ' '}
-                    {lang === 'en' || lang === 'both' ? 'Outstanding achievement in IAS examination.' : ''}
+                  <p className="text-gray-500 font-light leading-relaxed">
+                    {lang === 'kn' ? 'IAS ಪರೀಕ್ಷೆಯಲ್ಲಿ ಅತ್ಯುತ್ತಮ ಸಾಧನೆ.' : 'Outstanding achievement in IAS examination.'}
                   </p>
                 </div>
-                <span className="text-5xl font-serif italic text-gray-100 group-hover:text-white/20">03</span>
-              </div>
+                <span className="text-6xl font-display italic text-gray-100">03</span>
+              </motion.div>
 
-              <div className="md:col-span-2 glass p-10 rounded-[3rem] flex flex-col justify-between group hover:bg-blue-600 hover:text-white transition-all duration-700">
-                <div className="space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gray-50 group-hover:bg-white/20 flex items-center justify-center text-gray-400 group-hover:text-white transition-all">
-                    <MapPin size={24} />
+              <motion.div 
+                whileHover={{ y: -10 }}
+                className="md:col-span-8 prestige-card bg-blue-600 text-white flex flex-col justify-between group"
+              >
+                <div className="space-y-6">
+                  <div className="w-16 h-16 rounded-3xl bg-white/20 flex items-center justify-center text-white">
+                    <MapPin size={32} />
                   </div>
-                  <h3 className="text-3xl font-serif italic">
-                    {lang === 'kn' || lang === 'both' ? 'ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ' : ''}
-                    {lang === 'both' && ' / '}
-                    {lang === 'en' || lang === 'both' ? 'Rural Empowerment' : ''}
+                  <h3 className="text-4xl font-display italic leading-tight">
+                    {lang === 'kn' ? 'ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ' : 'Rural Empowerment'}
                   </h3>
-                  <p className="text-gray-500 group-hover:text-white/80 font-light text-lg">
-                    {lang === 'kn' || lang === 'both' ? 'ತಳಮಟ್ಟದ ಮೂಲಸೌಕರ್ಯ ಸುಧಾರಣೆ ಮತ್ತು ಜನಸಂಪರ್ಕ.' : ''}
-                    {lang === 'both' && ' '}
-                    {lang === 'en' || lang === 'both' ? 'Grassroots infrastructure improvement and public outreach.' : ''}
+                  <p className="text-white/80 font-light text-xl leading-relaxed">
+                    {lang === 'kn' ? 'ತಳಮಟ್ಟದ ಮೂಲಸೌಕರ್ಯ ಸುಧಾರಣೆ ಮತ್ತು ಜನಸಂಪರ್ಕ.' : 'Grassroots infrastructure improvement and public outreach.'}
                   </p>
                 </div>
-                <span className="text-5xl font-serif italic text-gray-100 group-hover:text-white/20">04</span>
-              </div>
+                <div className="mt-16 flex items-center justify-between">
+                  <span className="text-7xl font-display italic text-white/10">04</span>
+                  <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
+                    <ChevronRight size={20} />
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </section>
-          <motion.section 
-            className="space-y-12"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl font-serif italic mb-12 flex items-center gap-6">
-              <span className="w-16 h-[1px] bg-blue-600"></span>
-              {lang === 'kn' ? 'ವೈಶಿಷ್ಟ್ಯದ ಸುದ್ದಿ' : lang === 'en' ? 'Featured News' : 'ವೈಶಿಷ್ಟ್ಯದ ಸುದ್ದಿ / Featured News'}
-            </h2>
-            
-            <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-600/10 to-transparent blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-              <div className="relative glass rounded-[3rem] overflow-hidden shadow-2xl">
-                <div className="grid grid-cols-1 md:grid-cols-2">
-                  <div className="relative h-80 md:h-full overflow-hidden">
-                    <img 
-                      src="https://vijayasakshi.com/wp-content/uploads/2023/06/MS-Diwakar-IAS.jpg" 
-                      alt="News" 
-                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent" />
-                  </div>
-                  <div className="p-12 flex flex-col justify-center space-y-8">
-                    <div className="space-y-4">
-                      <span className="inline-block px-4 py-1.5 text-[10px] font-bold tracking-widest uppercase bg-blue-600 text-white rounded-full">
-                        Vijaya Sakshi
-                      </span>
-                      <h3 className="text-3xl font-serif italic leading-tight text-gray-900">
-                        {lang === 'kn' || lang === 'both' ? 'ಹೊಸಪೇಟೆ ತಾಲೂಕು ಕಚೇರಿಗೆ ಡಿಸಿ ಭೇಟಿ: ಅಧಿಕಾರಿಗಳಿಗೆ ಚಳಿ ಬಿಡಿಸಿದ ಎಂ.ಎಸ್. ದಿವಾಕರ್' : ''}
-                        {lang === 'both' && <span className="block text-xl opacity-50 mt-2">DC visit to Hospet Taluk Office: M.S. Divakara gave cold to the officials</span>}
-                        {lang === 'en' && 'DC visit to Hospet Taluk Office: M.S. Divakara gave cold to the officials'}
-                      </h3>
-                      <p className="text-gray-500 font-light leading-relaxed">
-                        {lang === 'kn' || lang === 'both' ? 'ವಿಜಯನಗರ ಜಿಲ್ಲಾಧಿಕಾರಿಗಳಾಗಿ ಎಂ.ಎಸ್. ದಿವಾಕರ್ ಅವರು ತಾಲೂಕು ಕಚೇರಿಗೆ ಅನಿರೀಕ್ಷಿತ ಭೇಟಿ ನೀಡಿ ಸಾರ್ವಜನಿಕರ ಕುಂದುಕೊರತೆಗಳನ್ನು ಆಲಿಸಿದರು.' : ''}
-                        {lang === 'both' && <span className="block text-sm italic opacity-60 mt-2">As the Deputy Commissioner of Vijayanagara, M.S. Divakara made a surprise visit to the Taluk office to hear public grievances.</span>}
-                        {lang === 'en' && 'As the Deputy Commissioner of Vijayanagara, M.S. Divakara made a surprise visit to the Taluk office to hear public grievances.'}
-                      </p>
-                    </div>
-                    <a 
-                      href="https://vijayasakshi.com/dc-visit-to-hospet-taluk-office-ms-diwakar-gave-cold-to-the-officials/" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] text-blue-600 hover:text-blue-700 transition-colors group/link"
-                    >
-                      {lang === 'kn' ? 'ಪೂರ್ಣ ಲೇಖನ ಓದಿ' : lang === 'en' ? 'Read Full Article' : 'Read Full Article / ಪೂರ್ಣ ಲೇಖನ ಓದಿ'}
-                      <ChevronRight size={16} className="transition-transform group-hover/link:translate-x-2" />
-                    </a>
-                  </div>
-                </div>
-              </div>
+          {/* Featured News */}
+          <section className="space-y-16">
+            <div className="flex items-center gap-8">
+              <span className="text-[10px] font-bold uppercase tracking-[0.6em] text-blue-500">03</span>
+              <h2 className="text-5xl font-display italic tracking-tight">
+                {lang === 'kn' ? 'ಸುದ್ದಿ ಮತ್ತು ವರದಿಗಳು' : 'In the Press'}
+              </h2>
             </div>
-          </motion.section>
+            
+            <motion.div 
+              whileHover={{ scale: 1.01 }}
+              className="group relative overflow-hidden rounded-[4rem] bg-gray-900 text-white aspect-[16/9] flex items-end p-16"
+            >
+              <img 
+                src="https://vijayasakshi.com/wp-content/uploads/2023/06/MS-Diwakar-IAS.jpg" 
+                alt="News" 
+                className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-1000"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+              
+              <div className="relative z-10 space-y-8 max-w-2xl">
+                <div className="flex items-center gap-4">
+                  <span className="px-4 py-1 rounded-full bg-blue-600 text-[10px] font-bold uppercase tracking-widest">Featured</span>
+                  <span className="text-white/40 text-xs font-mono">VIJAYA SAKSHI</span>
+                </div>
+                <h3 className="text-5xl font-display italic leading-tight">
+                  {lang === 'kn' ? 'ಹೊಸಪೇಟೆ ತಾಲೂಕು ಕಚೇರಿಗೆ ಡಿಸಿ ಭೇಟಿ: ಅಧಿಕಾರಿಗಳಿಗೆ ಚಳಿ ಬಿಡಿಸಿದ ಎಂ.ಎಸ್. ದಿವಾಕರ್' : 'DC visit to Hospet Taluk Office: M.S. Divakara gave cold to the officials'}
+                </h3>
+                <a 
+                  href="https://vijayasakshi.com/dc-visit-to-hospet-taluk-office-ms-diwakar-gave-cold-to-the-officials/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 text-blue-400 font-bold uppercase tracking-widest text-[10px] group-hover:gap-6 transition-all"
+                >
+                  {lang === 'kn' ? 'ಪೂರ್ಣ ವರದಿ ಓದಿ' : 'Read Full Article'}
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </motion.div>
+          </section>
 
           {/* Stats Section */}
           <motion.section 
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 py-16"
+            className="grid grid-cols-2 md:grid-cols-4 gap-12 py-20 border-y border-gray-100"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -657,31 +679,28 @@ export default function App() {
               { labelEn: "Major Projects", labelKn: "ಪ್ರಮುಖ ಯೋಜನೆಗಳು", value: "20+", icon: Activity },
               { labelEn: "Awards", labelKn: "ಪ್ರಶಸ್ತಿಗಳು", value: "08+", icon: Award }
             ].map((stat, i) => (
-              <div key={i} className="text-center space-y-2">
-                <div className="w-12 h-12 rounded-full bg-blue-50 mx-auto flex items-center justify-center text-blue-600 mb-4">
-                  <stat.icon size={20} />
+              <div key={i} className="text-center space-y-4">
+                <div className="w-14 h-14 rounded-2xl bg-blue-50 mx-auto flex items-center justify-center text-blue-600 mb-2">
+                  <stat.icon size={24} />
                 </div>
-                <div className="text-4xl font-serif italic text-gray-900">{stat.value}</div>
-                <div className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
-                  {lang === 'kn' ? stat.labelKn : lang === 'en' ? stat.labelEn : `${stat.labelEn} / ${stat.labelKn}`}
+                <div className="text-5xl font-display italic text-gray-900">{stat.value}</div>
+                <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 leading-relaxed">
+                  {lang === 'kn' ? stat.labelKn : stat.labelEn}
                 </div>
               </div>
             ))}
           </motion.section>
 
           {/* Career Journey */}
-          <motion.section 
-            className="space-y-12"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl font-serif italic mb-12 flex items-center gap-6">
-              <span className="w-16 h-[1px] bg-blue-600"></span>
-              {lang === 'kn' ? 'ವೃತ್ತಿಜೀವನದ ಹಾದಿ' : lang === 'en' ? 'Career Journey' : 'ವೃತ್ತಿಜೀವನದ ಹಾದಿ / Career Journey'}
-            </h2>
+          <section className="space-y-16">
+            <div className="flex items-center gap-8">
+              <span className="text-[10px] font-bold uppercase tracking-[0.6em] text-blue-500">04</span>
+              <h2 className="text-5xl font-display italic tracking-tight">
+                {lang === 'kn' ? 'ವೃತ್ತಿಜೀವನದ ಹಾದಿ' : 'Career Journey'}
+              </h2>
+            </div>
             
-            <div className="space-y-6">
+            <div className="space-y-8">
               {[
                 {
                   yearEn: "2024 - Present",
@@ -700,37 +719,37 @@ export default function App() {
                   descKn: "ಹೊಸದಾಗಿ ರೂಪುಗೊಂಡ ಜಿಲ್ಲೆಯಲ್ಲಿ ಜಿಲ್ಲಾ ಆಡಳಿತ ಮತ್ತು ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳ ನೇತೃತ್ವ."
                 }
               ].map((item, i) => (
-                <div key={i} className="glass p-8 rounded-[2rem] flex flex-col md:flex-row gap-8 items-start group hover:bg-[#151619] hover:text-white transition-all duration-700">
-                  <div className="text-[10px] font-bold uppercase tracking-[0.4em] text-blue-600 group-hover:text-blue-400 pt-2 shrink-0 w-32">
-                    {lang === 'kn' || lang === 'both' ? item.yearKn : ''}
-                    {lang === 'both' && <span className="block opacity-40 mt-1">{item.yearEn}</span>}
-                    {lang === 'en' && item.yearEn}
+                <motion.div 
+                  key={i}
+                  whileHover={{ x: 10 }}
+                  className="prestige-card p-12 flex flex-col md:flex-row gap-12 items-start group"
+                >
+                  <div className="text-[10px] font-bold uppercase tracking-[0.5em] text-blue-600 pt-2 shrink-0 w-40">
+                    {lang === 'kn' ? item.yearKn : item.yearEn}
                   </div>
-                  <div>
-                    <h3 className="text-2xl font-serif italic mb-3">
-                      {lang === 'kn' || lang === 'both' ? item.roleKn : ''}
-                      {lang === 'both' && <span className="block text-lg opacity-50 mt-1">{item.roleEn}</span>}
-                      {lang === 'en' && item.roleEn}
+                  <div className="space-y-4">
+                    <h3 className="text-3xl font-display italic">
+                      {lang === 'kn' ? item.roleKn : item.roleEn}
                     </h3>
-                    <p className="text-gray-500 group-hover:text-white/60 font-light leading-relaxed">
-                      {lang === 'kn' || lang === 'both' ? item.descKn : ''}
-                      {lang === 'both' && <span className="block text-sm italic opacity-60 mt-2">{item.descEn}</span>}
-                      {lang === 'en' && item.descEn}
+                    <p className="text-gray-500 font-light text-xl leading-relaxed max-w-2xl">
+                      {lang === 'kn' ? item.descKn : item.descEn}
                     </p>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* Awards & Recognitions */}
-          <section className="space-y-12">
-            <h2 className="text-4xl font-serif italic mb-12 flex items-center gap-6">
-              <span className="w-16 h-[1px] bg-blue-600"></span>
-              {lang === 'kn' ? 'ಪ್ರಶಸ್ತಿ ಮತ್ತು ಗೌರವಗಳು' : lang === 'en' ? 'Awards & Recognitions' : 'ಪ್ರಶಸ್ತಿ ಮತ್ತು ಗೌರವಗಳು / Awards & Recognitions'}
-            </h2>
+          <section className="space-y-16">
+            <div className="flex items-center gap-8">
+              <span className="text-[10px] font-bold uppercase tracking-[0.6em] text-blue-500">05</span>
+              <h2 className="text-5xl font-display italic tracking-tight">
+                {lang === 'kn' ? 'ಪ್ರಶಸ್ತಿ ಮತ್ತು ಗೌರವಗಳು' : 'Honors'}
+              </h2>
+            </div>
             
-            <div className="grid grid-cols-1 gap-6">
+            <div className="grid grid-cols-1 gap-8">
               {[
                 {
                   titleEn: "Excellence in Public Administration",
@@ -751,31 +770,23 @@ export default function App() {
               ].map((award, i) => (
                 <motion.div 
                   key={i}
-                  className="glass p-10 rounded-[2.5rem] flex items-start gap-8 group hover:bg-[#151619] hover:text-white transition-all duration-700 shadow-xl"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  whileHover={{ y: -10 }}
+                  className="prestige-card p-12 flex items-start gap-12 group"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center text-blue-600 group-hover:text-white shrink-0 transition-all">
-                    <Award size={32} />
+                  <div className="w-20 h-20 rounded-3xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
+                    <Award size={40} />
                   </div>
-                  <div>
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-                      <h3 className="text-2xl font-serif italic">
-                        {lang === 'kn' || lang === 'both' ? award.titleKn : ''}
-                        {lang === 'both' && <span className="block text-lg opacity-50 mt-1">{award.titleEn}</span>}
-                        {lang === 'en' && award.titleEn}
+                  <div className="space-y-6">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <h3 className="text-3xl font-display italic">
+                        {lang === 'kn' ? award.titleKn : award.titleEn}
                       </h3>
-                      <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-blue-600 group-hover:text-blue-400">
-                        {lang === 'kn' || lang === 'both' ? award.dateKn : ''}
-                        {lang === 'both' && <span className="block opacity-40 mt-1">{award.dateEn}</span>}
-                        {lang === 'en' && award.dateEn}
+                      <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-blue-500">
+                        {lang === 'kn' ? award.dateKn : award.dateEn}
                       </span>
                     </div>
-                    <p className="text-gray-500 group-hover:text-white/60 font-light leading-relaxed">
-                      {lang === 'kn' || lang === 'both' ? award.descKn : ''}
-                      {lang === 'both' && <span className="block text-sm italic opacity-60 mt-2">{award.descEn}</span>}
-                      {lang === 'en' && award.descEn}
+                    <p className="text-gray-500 font-light text-xl leading-relaxed max-w-3xl">
+                      {lang === 'kn' ? award.descKn : award.descEn}
                     </p>
                   </div>
                 </motion.div>
@@ -784,38 +795,73 @@ export default function App() {
           </section>
 
           {/* Photo Gallery */}
-          <section className="space-y-12">
-            <h2 className="text-4xl font-serif italic mb-12 flex items-center gap-6">
-              <span className="w-16 h-[1px] bg-blue-600"></span>
-              {lang === 'kn' ? 'ಚಿತ್ರ ಗ್ಯಾಲರಿ' : lang === 'en' ? 'Photo Gallery' : 'ಚಿತ್ರ ಗ್ಯಾಲರಿ / Photo Gallery'}
-            </h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {galleryItems.map((item, index) => (
+          <section className="space-y-16">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-8">
+                <span className="text-[10px] font-bold uppercase tracking-[0.6em] text-blue-500">06</span>
+                <h2 className="text-5xl font-display italic tracking-tight">
+                  {lang === 'kn' ? 'ಚಿತ್ರ ಸಂಪುಟ' : 'Visual Archive'}
+                </h2>
+              </div>
+              <div className="flex gap-4">
+                <button 
+                  onClick={prevImage}
+                  className="w-14 h-14 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors"
+                >
+                  <ChevronLeft size={24} />
+                </button>
+                <button 
+                  onClick={nextImage}
+                  className="w-14 h-14 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors"
+                >
+                  <ChevronRight size={24} />
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+              {galleryItems.slice(0, 3).map((item, index) => (
                 <motion.div 
                   key={index}
-                  className={`group relative glass rounded-[2.5rem] overflow-hidden cursor-pointer shadow-xl ${
-                    index === 0 ? 'md:col-span-2 h-[500px]' : 'h-80'
-                  }`}
                   whileHover={{ y: -10 }}
+                  className={`relative rounded-[4rem] overflow-hidden group cursor-pointer ${
+                    index === 0 ? 'md:col-span-8 aspect-video' : 'md:col-span-4 aspect-[4/5]'
+                  }`}
                   onClick={() => setSelectedImageIndex(index)}
                 >
                   <img 
                     src={item.url} 
                     alt={item.en} 
-                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="absolute bottom-10 left-10 right-10 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                    <p className="text-white font-serif italic text-2xl leading-tight">
-                      {lang === 'kn' || lang === 'both' ? item.kn : ''}
-                      {lang === 'both' && <span className="block text-lg opacity-60 mt-2">{item.en}</span>}
-                      {lang === 'en' && item.en}
-                    </p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-12">
+                    <div className="text-white space-y-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-blue-400">Official Record</p>
+                      <p className="text-2xl font-display italic">
+                        {lang === 'kn' ? item.kn : item.en}
+                      </p>
+                    </div>
                   </div>
                 </motion.div>
               ))}
+            </div>
+
+            <div className="flex justify-center">
+              <motion.a 
+                href="https://www.google.com/search?q=M.S.+Divakara+IAS+images&tbm=isch"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-6 px-10 py-5 rounded-full border border-gray-200 hover:bg-gray-50 transition-all duration-500"
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white">
+                  <ExternalLink size={16} />
+                </div>
+                <span className="text-sm font-bold uppercase tracking-[0.3em] text-gray-500">
+                  {lang === 'kn' ? 'ಹೆಚ್ಚಿನ ಚಿತ್ರಗಳಿಗಾಗಿ ಗೂಗಲ್ ಸರ್ಚ್' : 'Explore Full Archive on Google'}
+                </span>
+              </motion.a>
             </div>
           </section>
 
@@ -877,14 +923,13 @@ export default function App() {
                       <div className="h-[1px] w-12 bg-blue-400/30"></div>
                     </div>
                     <div className="space-y-4 text-white">
-                      {lang === 'kn' || lang === 'both' ? (
-                        <p className="text-3xl md:text-4xl font-serif italic leading-tight">{galleryItems[selectedImageIndex].kn}</p>
-                      ) : null}
-                      {lang === 'en' || lang === 'both' ? (
-                        <p className="text-lg md:text-xl font-light text-white/60 italic leading-relaxed">
+                      {lang === 'kn' ? (
+                        <p className="text-3xl md:text-4xl font-display italic leading-tight">{galleryItems[selectedImageIndex].kn}</p>
+                      ) : (
+                        <p className="text-xl md:text-2xl font-display italic text-white/60 leading-relaxed">
                           {galleryItems[selectedImageIndex].en}
                         </p>
-                      ) : null}
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -894,67 +939,56 @@ export default function App() {
 
           {/* Leadership & Vision */}
           <motion.section 
-            className="bg-[#151619] text-white p-16 rounded-[3rem] relative overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.2)]"
-            initial={{ opacity: 0, y: 30 }}
+            className="relative py-32 overflow-hidden rounded-[5rem] bg-[#151619] text-white"
+            initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="absolute top-0 right-0 p-12 opacity-5 scale-150">
-              <Shield size={200} />
-            </div>
-            <div className="relative z-10">
-              <h2 className="text-4xl font-serif italic mb-16 flex items-center gap-6">
-                <span className="w-16 h-[1px] bg-blue-500"></span>
-                {lang === 'kn' ? 'ನಾಯಕತ್ವ ಮತ್ತು ದೃಷ್ಟಿಕೋನ' : lang === 'en' ? 'Leadership & Vision' : 'ನಾಯಕತ್ವ ಮತ್ತು ದೃಷ್ಟಿಕೋನ / Leadership & Vision'}
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-                <div className="space-y-6">
-                  <h4 className="text-blue-400 font-bold uppercase tracking-[0.3em] text-[10px]">
-                    {lang === 'kn' ? 'ವಿಧಾನ' : lang === 'en' ? 'Approach' : 'Approach / ವಿಧಾನ'}
-                  </h4>
-                  <div className="text-2xl font-light leading-relaxed text-white/90">
-                    {lang === 'kn' || lang === 'both' ? (
-                      <p>ನಾಗರಿಕ ಕೇಂದ್ರಿತ ಆಡಳಿತ ಮತ್ತು ಬಲವಾದ ಸಾಂಸ್ಥಿಕ ಕೌಶಲ್ಯಗಳಿಗೆ ಹೆಸರುವಾಸಿಯಾಗಿದ್ದಾರೆ.</p>
-                    ) : null}
-                    {lang === 'en' || lang === 'both' ? (
-                      <p className={`${lang === 'both' ? 'text-lg opacity-60 italic mt-4' : ''}`}>Known for a citizen-centric governance approach and strong administrative skills.</p>
-                    ) : null}
+            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-600/10 rounded-full blur-[150px] translate-x-1/2 -translate-y-1/2" />
+            
+            <div className="relative z-10 px-20 space-y-20">
+              <div className="flex items-center gap-8">
+                <span className="text-[10px] font-bold uppercase tracking-[0.6em] text-blue-400">07</span>
+                <h2 className="text-5xl font-display italic tracking-tight">
+                  {lang === 'kn' ? 'ನಾಯಕತ್ವ ಮತ್ತು ದೃಷ್ಟಿಕೋನ' : 'Vision & Legacy'}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-24">
+                <div className="space-y-8">
+                  <div className="w-16 h-16 rounded-3xl bg-white/5 flex items-center justify-center text-blue-400">
+                    <Shield size={32} />
                   </div>
+                  <h3 className="text-3xl font-display italic">
+                    {lang === 'kn' ? 'ನಾಗರಿಕ ಕೇಂದ್ರಿತ ಆಡಳಿತ' : 'Citizen-Centric Governance'}
+                  </h3>
+                  <p className="text-white/50 font-light text-xl leading-relaxed">
+                    {lang === 'kn' ? 'ನಾಗರಿಕ ಕೇಂದ್ರಿತ ಆಡಳಿತ ಮತ್ತು ಬಲವಾದ ಸಾಂಸ್ಥಿಕ ಕೌಶಲ್ಯಗಳಿಗೆ ಹೆಸರುವಾಸಿಯಾಗಿದ್ದಾರೆ.' : 'Known for a citizen-centric governance approach and strong administrative skills.'}
+                  </p>
                 </div>
-                <div className="space-y-6">
-                  <h4 className="text-blue-400 font-bold uppercase tracking-[0.3em] text-[10px]">
-                    {lang === 'kn' ? 'ಗಮನ' : lang === 'en' ? 'Focus' : 'Focus / ಗಮನ'}
-                  </h4>
-                  <div className="text-2xl font-light leading-relaxed text-white/90">
-                    {lang === 'kn' || lang === 'both' ? (
-                      <p>ಮೂಲಸೌಕರ್ಯ ಸುಧಾರಣೆ ಮತ್ತು ತಳಮಟ್ಟದ ಆಡಳಿತವನ್ನು ಸಬಲೀಕರಣಗೊಳಿಸಲು ಬದ್ಧರಾಗಿದ್ದಾರೆ.</p>
-                    ) : null}
-                    {lang === 'en' || lang === 'both' ? (
-                      <p className={`${lang === 'both' ? 'text-lg opacity-60 italic mt-4' : ''}`}>Committed to improving infrastructure and empowering grassroots governance.</p>
-                    ) : null}
+
+                <div className="space-y-8">
+                  <div className="w-16 h-16 rounded-3xl bg-white/5 flex items-center justify-center text-blue-400">
+                    <Activity size={32} />
                   </div>
+                  <h3 className="text-3xl font-display italic">
+                    {lang === 'kn' ? 'ಮೂಲಸೌಕರ್ಯ ಮತ್ತು ಸಬಲೀಕರಣ' : 'Infrastructure & Empowerment'}
+                  </h3>
+                  <p className="text-white/50 font-light text-xl leading-relaxed">
+                    {lang === 'kn' ? 'ಮೂಲಸೌಕರ್ಯ ಸುಧಾರಣೆ ಮತ್ತು ತಳಮಟ್ಟದ ಆಡಳಿತವನ್ನು ಸಬಲೀಕರಣಗೊಳಿಸಲು ಬದ್ಧರಾಗಿದ್ದಾರೆ.' : 'Committed to improving infrastructure and empowering grassroots governance.'}
+                  </p>
                 </div>
               </div>
-              <div className="mt-20 pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-                <div className="max-w-2xl space-y-4">
-                  {lang === 'kn' || lang === 'both' ? (
-                    <p className="text-white font-serif italic text-xl">
-                      "ಭಾರತೀಯ ಆಡಳಿತ ಚೌಕಟ್ಟಿನೊಳಗೆ ಸಮರ್ಪಿತ ಸಾರ್ವಜನಿಕ ಸೇವೆ ಮತ್ತು ಪರಿಣಾಮಕಾರಿ ನಾಯಕತ್ವಕ್ಕೆ ಉದಾಹರಣೆಯಾಗಿದ್ದಾರೆ."
-                    </p>
-                  ) : null}
-                  {lang === 'en' || lang === 'both' ? (
-                    <p className={`text-white/40 italic text-lg font-light ${lang === 'both' ? 'opacity-40' : ''}`}>
-                      "Exemplifying dedicated public service and effective leadership within the Indian administrative framework."
-                    </p>
-                  ) : null}
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-blue-400">
-                    <Activity size={20} />
-                  </div>
-                  <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-blue-400">
-                    <Shield size={20} />
-                  </div>
+
+              <div className="pt-20 border-t border-white/5">
+                <div className="max-w-3xl">
+                  <p className="text-4xl font-display italic text-white/80 leading-tight">
+                    {lang === 'kn' ? (
+                      '"ಭಾರತೀಯ ಆಡಳಿತ ಚೌಕಟ್ಟಿನೊಳಗೆ ಸಮರ್ಪಿತ ಸಾರ್ವಜನಿಕ ಸೇವೆ ಮತ್ತು ಪರಿಣಾಮಕಾರಿ ನಾಯಕತ್ವಕ್ಕೆ ಉದಾಹರಣೆಯಾಗಿದ್ದಾರೆ."'
+                    ) : (
+                      '"Exemplifying dedicated public service and effective leadership within the Indian administrative framework."'
+                    )}
+                  </p>
                 </div>
               </div>
             </div>
@@ -962,97 +996,85 @@ export default function App() {
 
           {/* Conclusion */}
           <motion.section 
-            className="text-center py-24"
+            className="text-center py-40 space-y-16"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            <div className="w-20 h-[1px] bg-blue-600 mx-auto mb-12"></div>
-            <p className="text-gray-400 text-[10px] font-bold uppercase tracking-[0.5em] mb-8">
-              {lang === 'kn' ? 'ಅಂತಿಮ ಅಭಿಪ್ರಾಯ' : lang === 'en' ? 'Final Remarks' : 'Final Remarks / ಅಂತಿಮ ಅಭಿಪ್ರಾಯ'}
-            </p>
-            <div className="max-w-4xl mx-auto space-y-8">
-              {lang === 'kn' || lang === 'both' ? (
-                <p className="text-3xl md:text-4xl font-serif italic text-gray-800 leading-tight">
-                  ಅವರ ಕೊಡುಗೆಗಳು ಕರ್ನಾಟಕದಲ್ಲಿ ಆಡಳಿತ ಮತ್ತು ವಿಪತ್ತು ನಿರ್ವಹಣೆಯ ಮೇಲೆ ಪ್ರಭಾವ ಬೀರುತ್ತಲೇ ಇವೆ, ಸಮರ್ಥ ಮತ್ತು ಮುನ್ನೋಟವುಳ್ಳ ಐಎಎಸ್ ಅಧಿಕಾರಿಯಾಗಿ ಅವರ ಖ್ಯಾತಿಯನ್ನು ಬಲಪಡಿಸುತ್ತವೆ.
+            <div className="flex items-center justify-center gap-6">
+              <div className="h-[1px] w-20 bg-blue-600/20"></div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.6em] text-blue-500">Final Word</span>
+              <div className="h-[1px] w-20 bg-blue-600/20"></div>
+            </div>
+            
+            <div className="max-w-4xl mx-auto">
+              {lang === 'kn' ? (
+                <p className="text-5xl md:text-6xl font-display italic text-gray-900 leading-[1.1] tracking-tighter">
+                  ಅವರ ಕೊಡುಗೆಗಳು ಕರ್ನಾಟಕದಲ್ಲಿ ಆಡಳಿತ ಮತ್ತು ವಿಪತ್ತು ನಿರ್ವಹಣೆಯ ಮೇಲೆ ಪ್ರಭಾವ ಬೀರುತ್ತಲೇ ಇವೆ.
                 </p>
-              ) : null}
-              {lang === 'en' || lang === 'both' ? (
-                <p className={`text-2xl md:text-3xl font-serif italic text-gray-500 leading-tight ${lang === 'both' ? 'opacity-50' : ''}`}>
-                  His contributions continue to impact governance and disaster management in Karnataka, reinforcing his reputation as a capable and forward-thinking IAS officer.
+              ) : (
+                <p className="text-3xl md:text-4xl font-display italic text-gray-500 leading-tight tracking-tight">
+                  His contributions continue to impact governance and disaster management in Karnataka, reinforcing his reputation as a forward-thinking leader.
                 </p>
-              ) : null}
+              )}
             </div>
           </motion.section>
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-gray-100 py-24">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-12">
-          <div className="space-y-6">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 bg-[#151619] rounded-2xl flex items-center justify-center text-white font-serif italic text-2xl shadow-2xl">
-                D
-              </div>
-              <div>
-                <span className="block font-bold text-xl tracking-tight">M.S. Divakara, IAS</span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400">
-                  {lang === 'kn' ? 'ಅಧಿಕೃತ ಜೀವನಚರಿತ್ರೆ' : lang === 'en' ? 'Official Biography' : 'Official Biography / ಅಧಿಕೃತ ಜೀವನಚರಿತ್ರೆ'}
-                </span>
-              </div>
-            </div>
-            <div className="space-y-4">
-              {lang === 'kn' || lang === 'both' ? (
-                <p className="text-gray-600 font-medium max-w-sm leading-relaxed">
-                  ಸಾರ್ವಜನಿಕ ಸೇವೆ, ಆಡಳಿತಾತ್ಮಕ ಶ್ರೇಷ್ಠತೆ ಮತ್ತು ಕರ್ನಾಟಕದ ಸುಸ್ಥಿರ ಅಭಿವೃದ್ಧಿಗೆ ಸಮರ್ಪಿತವಾಗಿದೆ.
-                </p>
-              ) : null}
-              {lang === 'en' || lang === 'both' ? (
-                <p className={`text-gray-400 font-light max-w-sm leading-relaxed ${lang === 'both' ? 'text-sm italic opacity-60' : ''}`}>
+      <footer className="border-t border-gray-100 py-40 bg-[#fafafa]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-24">
+            <div className="md:col-span-6 space-y-12">
+              <div className="space-y-6">
+                <div className="flex items-center gap-6">
+                  <div className="w-20 h-20 bg-[#151619] rounded-[2rem] flex items-center justify-center text-white font-display italic text-4xl shadow-2xl">
+                    D
+                  </div>
+                  <div className="space-y-1">
+                    <h2 className="text-3xl font-display italic tracking-tight">M.S. Divakara, IAS</h2>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-gray-400">Director, KSNDMC</p>
+                  </div>
+                </div>
+                <p className="text-gray-500 font-light text-xl leading-relaxed max-w-md">
                   Dedicated to public service, administrative excellence, and the sustainable development of Karnataka.
                 </p>
-              ) : null}
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-12 md:gap-24">
-            <div className="space-y-6">
-              <h5 className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-300">Navigation</h5>
-              <div className="flex flex-col gap-4 text-sm font-medium text-gray-500">
-                <a href="#" className="hover:text-blue-600 transition-colors">
-                  {lang === 'kn' ? 'ಜೀವನಚರಿತ್ರೆ' : lang === 'en' ? 'Biography' : 'Biography / ಜೀವನಚರಿತ್ರೆ'}
-                </a>
-                <a href="#" className="hover:text-blue-600 transition-colors">
-                  {lang === 'kn' ? 'ಕೆಎಸ್ಎನ್ಡಿಎಂಸಿ' : lang === 'en' ? 'KSNDMC' : 'KSNDMC / ಕೆಎಸ್ಎನ್ಡಿಎಂಸಿ'}
-                </a>
               </div>
             </div>
-            <div className="space-y-6">
-              <h5 className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-300">Connect</h5>
-              <div className="flex flex-col gap-4 text-sm font-medium text-gray-500">
-                <a href="#" className="hover:text-blue-600 transition-colors">
-                  {lang === 'kn' ? 'ಸಂಪರ್ಕಿಸಿ' : lang === 'en' ? 'Contact' : 'Contact / ಸಂಪರ್ಕಿಸಿ'}
-                </a>
-                <a href="#" className="hover:text-blue-600 transition-colors flex items-center gap-2">
-                  {lang === 'kn' ? 'ಅಧಿಕೃತ ಪೋರ್ಟಲ್' : lang === 'en' ? 'Official Portal' : 'Official Portal / ಅಧಿಕೃತ ಪೋರ್ಟಲ್'} <ExternalLink size={12} />
-                </a>
-              </div>
+            
+            <div className="md:col-span-3 space-y-10">
+              <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-gray-400">Navigation</p>
+              <ul className="space-y-4 text-xl font-light">
+                <li><a href="#" className="hover:text-blue-600 transition-colors">Biography</a></li>
+                <li><a href="#" className="hover:text-blue-600 transition-colors">Achievements</a></li>
+                <li><a href="#" className="hover:text-blue-600 transition-colors">News Archive</a></li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-3 space-y-10">
+              <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-gray-400">Connect</p>
+              <ul className="space-y-4 text-xl font-light">
+                <li><a href="#" className="hover:text-blue-600 transition-colors">Twitter / X</a></li>
+                <li><a href="#" className="hover:text-blue-600 transition-colors">LinkedIn</a></li>
+                <li><a href="#" className="hover:text-blue-600 transition-colors">Official Portal</a></li>
+              </ul>
             </div>
           </div>
-        </div>
-        <div className="max-w-7xl mx-auto px-6 mt-24 pt-12 border-t border-gray-50 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] text-gray-300 uppercase tracking-[0.4em]">
-          <span>&copy; 2026 {lang === 'kn' ? 'ಅಧಿಕೃತ ಜೀವನಚರಿತ್ರೆ ಪುಟ' : lang === 'en' ? 'Official Biography Page' : 'Official Biography Page / ಅಧಿಕೃತ ಜೀವನಚರಿತ್ರೆ ಪುಟ'}.</span>
-          <div className="flex gap-8">
-            <a href="#" className="hover:text-gray-600 transition-colors">
-              {lang === 'kn' ? 'ಗೌಪ್ಯತಾ ನೀತಿ' : lang === 'en' ? 'Privacy Policy' : 'Privacy Policy / ಗೌಪ್ಯತಾ ನೀತಿ'}
-            </a>
-            <a href="#" className="hover:text-gray-600 transition-colors">
-              {lang === 'kn' ? 'ಸೇವಾ ನಿಯಮಗಳು' : lang === 'en' ? 'Terms of Service' : 'Terms of Service / ಸೇವಾ ನಿಯಮಗಳು'}
-            </a>
+
+          <div className="mt-40 pt-16 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-10">
+            <p className="text-[10px] font-mono text-gray-300 uppercase tracking-[0.4em]">© 2026 Official Digital Biography • All Rights Reserved</p>
+            <div className="flex items-center gap-6">
+              <div className="flex gap-2">
+                {[1, 2, 3].map(i => <div key={i} className="w-1.5 h-1.5 rounded-full bg-blue-500/20" />)}
+              </div>
+              <span className="text-[10px] font-mono text-gray-400 uppercase tracking-[0.4em]">System Operational</span>
+            </div>
           </div>
         </div>
       </footer>
     </div>
   );
 }
+
+export default App;
