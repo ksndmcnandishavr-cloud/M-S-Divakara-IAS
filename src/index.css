@@ -10,7 +10,7 @@
 
 @layer base {
   body {
-    @apply antialiased bg-[#fdfdfb] text-[#1a1a1a] selection:bg-blue-100 selection:text-blue-900;
+    @apply antialiased bg-[#f8f7f4] text-[#1a1a1a] selection:bg-[#b89b72]/20 selection:text-[#1a1a1a];
   }
 }
 
@@ -22,30 +22,55 @@
   height: 100%;
   pointer-events: none;
   z-index: 9999;
-  opacity: 0.04;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-.glass {
-  @apply bg-white/60 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+/* Prestige Modern Utilities */
+.grid-line {
+  @apply border-[#1a1a1a]/5;
 }
 
-.glass-dark {
-  @apply bg-black/40 backdrop-blur-2xl border border-white/10 shadow-2xl;
+.swiss-card {
+  @apply bg-white border border-[#1a1a1a]/5 p-8 transition-all duration-700 hover:border-[#b89b72]/30 hover:shadow-[0_20px_50px_rgba(184,155,114,0.05)];
+}
+
+.mono-label {
+  @apply font-mono text-[10px] uppercase tracking-[0.3em] text-[#1a1a1a]/40;
+}
+
+.display-title {
+  @apply font-display italic text-6xl md:text-[9vw] leading-[0.85] tracking-tighter;
+}
+
+.accent-text {
+  @apply text-[#b89b72];
+}
+
+.glass {
+  @apply bg-white/70 backdrop-blur-2xl border border-white/20 shadow-[0_8px_32px_0_rgba(184,155,114,0.05)];
 }
 
 .prestige-card {
-  @apply bg-white/60 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-[2.5rem] p-10 transition-all duration-700 hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:-translate-y-2;
+  @apply bg-white border border-[#1a1a1a]/5 p-10 transition-all duration-700 hover:bg-[#1a1a1a] hover:text-white hover:shadow-2xl;
 }
 
-.text-reveal {
-  @apply overflow-hidden inline-block;
+.parallax-container {
+  @apply relative overflow-hidden;
 }
 
-.mask-fade-bottom {
-  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+.parallax-bg {
+  @apply absolute inset-0 scale-110;
 }
 
-.mask-fade-edges {
-  mask-image: radial-gradient(circle, black 60%, transparent 100%);
+.section-divider {
+  @apply h-px w-full bg-gradient-to-r from-transparent via-[#1a1a1a]/10 to-transparent my-24;
+}
+
+.reveal-up {
+  @apply opacity-0 translate-y-10 transition-all duration-1000 ease-out;
+}
+
+.reveal-up.active {
+  @apply opacity-100 translate-y-0;
 }
